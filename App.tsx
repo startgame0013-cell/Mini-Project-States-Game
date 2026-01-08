@@ -1,20 +1,41 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from "@react-navigation/native";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { StatusBar } from "expo-status-bar";
+import ClickingGame from "./src/screens/ClickingGame";
+import MemoryGame from "./src/screens/MemoryGame";
+import GuacAMole from "./src/screens/GuacAMole";
+
+const Tab = createBottomTabNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
+    <NavigationContainer>
       <StatusBar style="auto" />
-    </View>
+      <Tab.Navigator
+        screenOptions={{
+          tabBarActiveTintColor: "#ff6b6b",
+          tabBarInactiveTintColor: "#888",
+          headerStyle: { backgroundColor: "#1a1a2e" },
+          headerTintColor: "#fff",
+          tabBarStyle: { backgroundColor: "#16213e" },
+        }}
+      >
+        <Tab.Screen
+          name="Clicker"
+          component={ClickingGame}
+          options={{ title: "💥 Death Star" }}
+        />
+        <Tab.Screen
+          name="Memory"
+          component={MemoryGame}
+          options={{ title: "🧠 Memory" }}
+        />
+        <Tab.Screen
+          name="GuacAMole"
+          component={GuacAMole}
+          options={{ title: "🥑 Guac-A-Mole" }}
+        />
+      </Tab.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
